@@ -4,7 +4,7 @@ Interaktivna 3D soba za predmet **AUP**. Student menja jednu osobinu sobe i odma
 
 **F1 (sedmice 2 i 5):** visina plafona, svetlina plafona i zidova, luminansa zida, temperatura boje (CCT), osvetljenost i prekidač „mit ↔ nalaz“ za Kruithofovu krivu.
 
-**Nova verzija u izradi:** [`v2/`](./v2/) — soba rekonstruisana iz izvora, sa poreklom svakog elementa (izmereno, izvedeno, pretpostavka, nepoznato). Ova prva verzija ima poznata odstupanja od izvora (nameštaj i figura kojih u ogledu nema, vidni ugao, visina oka, neizmerene visine na klizaču); v2 ih ispravlja.
+**Početna adresa vodi na [`v2/`](./v2/); prva verzija (F1, opisana ovde) je na [`v1/`](./v1/).** U v2 je soba rekonstruisana iz izvora, sa poreklom svakog elementa (izmereno, izvedeno, pretpostavka, nepoznato). Ova prva verzija ima poznata odstupanja od izvora (nameštaj i figura kojih u ogledu nema, vidni ugao, visina oka, neizmerene visine na klizaču); v2 ih ispravlja.
 
 ## Pravila laba
 - **Opsezi iz izvora.** Svaki klizač ide samo kroz opseg ili nivoe koje je izvor izmerio. Izvor stoji ispod klizača.
@@ -15,7 +15,7 @@ Interaktivna 3D soba za predmet **AUP**. Student menja jednu osobinu sobe i odma
 
 ## Pokretanje
 Statičan sajt bez build koraka. Three.js je vendorovan u `vendor/three/` (MIT).
-Lokalno: `npx serve .` ili bilo koji statički server. Test podataka: `node tests/test.cjs`.
+Lokalno: `npx serve .` ili bilo koji statički server. Test podataka: `node v1/tests/test.cjs` i `node v2/tests/test.cjs`.
 
 ## Licenca
 Kod: MIT. Tekst laba: CC BY 4.0. Citati pripadaju svojim autorima i navode se pod pravom citiranja, uz punu atribuciju i DOI.

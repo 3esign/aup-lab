@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AUP Lab — soba iz izvora</title>
+  <meta name="description" content="Interaktivna 3D soba za predmet AUP: visina i svetlo, sa panelom dokaza iz recenziranih izvora." />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">{ "imports": { "three": "../vendor/three/three.module.js" } }</script>
+</head>
+<body>
+  <main id="lab">
+    <section id="scena">
+      <div id="platno" aria-label="3D soba, pogled na visini oka 1,6 m"></div>
+      <div id="medij" title="Pravilo laba (T9)">ekran: poređenje važi, apsolutne mere ne</div>
+      <div id="oko">kamera: visina oka 1,6 m · prevuci mišem za pogled</div>
+    </section>
+    <aside id="panel">
+      <header>
+        <h1>AUP Lab <span class="faza">F1</span></h1>
+        <p class="podnaslov">Soba čije granice i tvrdnje dolaze iz izvora</p>
+        <nav id="sedmice" role="tablist">
+          <button role="tab" data-sedmica="2">Sedmica 2 · percepcija prostora</button>
+          <button role="tab" data-sedmica="5">Sedmica 5 · svetlo i boja</button>
+        </nav>
+      </header>
+      <section id="kontrole"></section>
+      <section id="dokazi" aria-live="polite"></section>
+      <footer>
+        <p>Klizači idu samo kroz opseg koji su izvori izmerili. Citati su kratki i doslovni, uz DOI. Ovo je nastavno pomagalo, a ne ogled.</p>
+        <p class="mala">Kod MIT · tekst CC BY 4.0 · citati pod pravom citiranja · <span id="verzija"></span></p>
+      </footer>
+    </aside>
+  </main>
+  <script type="module" src="./src/lab.js"></script>
+</body>
+</html>
