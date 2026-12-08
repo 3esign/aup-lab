@@ -1,0 +1,27 @@
+/* AUP Lab v3 — dodatak za hod; osnova je ../v2/style.css */
+#platno { cursor: grab; outline: none; }
+#platno:active { cursor: grabbing; }
+#hud { position: absolute; right: 12px; bottom: 44px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: min(520px, calc(100% - 24px)); pointer-events: none; }
+#hud[hidden] { display: none; }
+#hud > * { pointer-events: auto; }
+#hud-mesto { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; font: 11px var(--mono); color: var(--tih); background: rgba(12, 13, 15, .78); padding: 5px 8px; border: 1px solid var(--linija); border-radius: 3px; }
+#hud-status { cursor: pointer; color: var(--tekst); background: none; }
+#hud-status:hover { background: var(--tekst); color: var(--pod); }
+#hud-ruke { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+#hud-plafon { display: inline-flex; align-items: center; gap: 2px; background: rgba(12, 13, 15, .78); border: 1px solid var(--linija2); border-radius: 8px; padding: 2px; }
+#hud-plafon[hidden] { display: none; }
+#hud-visina { font: 600 12px var(--mono); color: var(--tekst); padding: 0 8px; white-space: nowrap; }
+#hud button:not(.cip) { min-width: 36px; min-height: 36px; padding: 6px 11px; border-radius: 6px; font: 500 13px var(--sans); color: var(--tekst); background: rgba(12, 13, 15, .78); border: 1px solid var(--linija2); cursor: pointer; }
+#hud-plafon button:not(.cip) { border-color: transparent; background: none; }
+#hud button:not(.cip):hover:not(:disabled) { background: var(--tekst); color: var(--pod); }
+#hud button:disabled { opacity: .38; cursor: default; }
+#hud button:focus-visible, #platno:focus-visible { outline: 2px solid var(--crta); outline-offset: 2px; }
+#hud-poruka { font: 12px var(--mono); color: var(--tekst); background: rgba(12, 13, 15, .78); padding: 4px 8px; border-radius: 3px; }
+#hud-poruka:empty { display: none; }
+@media (max-width: 900px) {
+  #hud { right: 6px; bottom: 62px; gap: 4px; max-width: calc(100% - 12px); }
+  #hud-mesto { font-size: 10px; padding: 4px 6px; }
+  #hud-polozaj { display: none; }
+}
+/* uputstvo stoji preko svetlih zidova, pa dobija tamnu podlogu */
+#napomena-pogleda { left: 50%; right: auto; transform: translateX(-50%); max-width: calc(100% - 24px); background: rgba(12, 13, 15, .72); color: var(--tekst); padding: 4px 9px; border-radius: 3px; }
