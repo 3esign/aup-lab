@@ -169,12 +169,12 @@ function izgradiKote() {
   Ln('puna', [o.x, 0, o.z], [o.x, o.y, o.z]); Ln('puna', [o.x - 0.12, 0, o.z], [o.x + 0.12, 0, o.z]); Ln('puna', [o.x - 0.1, o.y, o.z], [o.x + 0.1, o.y, o.z]);
   const kr = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => [o.x + x, o.y + y, o.z - dk]);
   for (let i = 0; i < 4; i++) { Ln('puna', [o.x, o.y, o.z], kr[i]); Ln('puna', kr[i], kr[(i + 1) % 4]); }
-  oz('oko ' + fmt(o.y) + ' m', 'izmereno', [o.x - 0.02, o.y + 0.02, o.z + 0.45], E('oko-visina'), 'm');
-  oz('66° × 52°', 'izmereno', [0, o.y + hh + 0.22, o.z - dk], E('ugao'), 'm');
+  oz('oko ' + fmt(o.y) + ' m', 'izmereno', [o.x, o.y + 0.3, o.z + 0.35], E('oko-visina'), 'm');
+  oz('66° × 52°', 'izmereno', [hw + 0.55, o.y + hh * 0.6, o.z - dk], E('ugao'), 'm');
   // izvor svetla: nepoznat → samo tačkasta kontura prednje ravni
   const er = [[-w + 0.06, 0.06, D], [w - 0.06, 0.06, D], [w - 0.06, H - 0.06, D], [-w + 0.06, H - 0.06, D]];
   for (let i = 0; i < 4; i++) Ln('tac', er[i], er[(i + 1) % 4]);
-  oz('izvor svetla: nepoznat', 'nepoznato', [-w * 0.45, H + 0.28, D], E('svetlo-izvor'), 'm');
+  oz('izvor svetla: nepoznat', 'nepoznato', [w * 0.5, 0, D + 0.28], E('svetlo-izvor'), 'm');
   if (s2) {
     // skala visine u prostoru: izmereni nivoi puni, prekidi tačkasti
     const sx = -w - 0.7, niv = S.visina.nivoi.map((n) => n.v);
@@ -191,21 +191,24 @@ function izgradiKote() {
     oz('prag ≈ ' + Math.round(H * S.prag * 100) + ' cm', 'izvedeno', [-w * 0.52, yp - 0.13, 0], E('prag'), 'km');
     const pl = S.plafon.nivoi.find((x) => x.id === st.plafon);
     oz('plafon ' + fmt(pl.L) + ' cd/m²', 'izmereno', [0, H, D * 0.42], E('lum-plafon'), 'k');
-    oz('plafon ' + fmt(pl.L) + ' cd/m²', 'izmereno', [-w * 0.2, H + 0.2, 0], E('lum-plafon'), 'm');
+    oz('plafon ' + fmt(pl.L) + ' cd/m²', 'izmereno', [w * 0.35, H + 0.24, 0], E('lum-plafon'), 'm');
     oz('zadnji zid ' + fmt(S.luminanse.zadnji) + ' cd/m²', 'izmereno', [0, H * 0.56, 0], E('lum-zadnji'), 'km');
-    oz('bočni zid ' + fmt(S.luminanse.bocni) + ' cd/m²', 'izmereno', [-w, H * 0.5, D * 0.5], E('lum-bocni'), 'km');
-    oz('pod ' + fmt(S.luminanse.pod) + ' cd/m²', 'izmereno', [0, 0, D * 0.56], E('lum-pod'), 'km');
+    oz('bočni zid ' + fmt(S.luminanse.bocni) + ' cd/m²', 'izmereno', [-w, H * 0.5, D * 0.5], E('lum-bocni'), 'k');
+    oz('bočni zid ' + fmt(S.luminanse.bocni) + ' cd/m²', 'izmereno', [-w, H * 0.62, D * 0.36], E('lum-bocni'), 'm');
+    oz('pod ' + fmt(S.luminanse.pod) + ' cd/m²', 'izmereno', [0, 0, D * 0.56], E('lum-pod'), 'k');
+    oz('pod ' + fmt(S.luminanse.pod) + ' cd/m²', 'izmereno', [w * 0.45, 0, D * 0.42], E('lum-pod'), 'm');
     oz('blagi prelazi senke', 'izmereno', [w - 0.5, H - 0.14, 0], E('senke'), 'k');
     oz('zrno: pretpostavka', 'pretpostavka', [w, H * 0.3, D * 0.45], E('zrno'), 'k');
-    oz('soba je prazna', 'nepoznato', [0, 0, D * 0.25], E('prazno'), 'km');
+    oz('soba je prazna', 'nepoznato', [0, 0, D * 0.25], E('prazno'), 'k');
+    oz('soba je prazna', 'nepoznato', [-w * 0.45, 0, D * 0.1], E('prazno'), 'm');
     // stub: širina i položaji izmereni (puno), visina u prikazu pretpostavka (isprekidano)
     for (const d of S.stub.udaljenosti) {
       const z = D - d, r = S.stub.sirina / 2;
       krug('mPuna', 0, 0.003, z, r); krug('mCrt', 0, H, z, r, 16);
       Ln('mCrt', [-r, 0, z], [-r, H, z]); Ln('mCrt', [r, 0, z], [r, H, z]);
     }
-    oz('stub 30 cm', 'izmereno', [0, H * 0.72, D - S.stub.udaljenosti[0]], E('stub'), 'm');
-    oz('3,00 i 4,50 m od prednjeg zida', 'izmereno', [0.2, 0, D - 3.75], E('stub-polozaj'), 'm');
+    oz('stub 30 cm', 'izmereno', [0, H + 0.22, D - S.stub.udaljenosti[0]], E('stub'), 'm');
+    oz('3,00 i 4,50 m od prednjeg zida', 'izmereno', [-w * 0.3, 0, D - 3.75], E('stub-polozaj'), 'm');
   } else {
     oz('zid ' + st.L + ' cd/m² · ' + hilj(st.cct) + ' K', 'izmereno', [0, H * 0.56, 0], O('O-03'), 'km');
     oz('soba nije soba ovog ogleda', 'pretpostavka', [0, 0, D * 0.5], O('O-03'), 'km');
@@ -271,17 +274,17 @@ function upisiSvetlo() {
 }
 
 // ---------- kamera, dva pogleda, crtanje na zahtev
-const mak = { az: 0.66, el: 0.4, r: 15.5, cilj: new THREE.Vector3(0.15, 1.15, D / 2 + 0.25) };
+const mak = { az: 0.46, el: 0.5, r: 16.5, cilj: new THREE.Vector3(0.1, 1.0, D / 2 + 0.35) };
 let tP = st.pogled === 'maketa' ? 1 : 0, anim = null, trazeno = false, okvir = { x: 0, y: 0, w: 1, h: 1 };
 const glatko = (t) => t * t * (3 - 2 * t);
 const v3 = new THREE.Vector3(), cilj = new THREE.Vector3(), pm = new THREE.Vector3();
 window.__crtanja = 0;
 function postaviKameru() {
   const w = okno.clientWidth || 1, h = okno.clientHeight || 1, e = glatko(tP);
-  const uzano = w < 560, m = uzano ? 6 : 18, dno = uzano ? 36 : 44;
-  let kw = w - 2 * m, kh = kw / AK; const ah = h - m - dno;
+  const uzano = w < 560, m = uzano ? 6 : 18, vrh = uzano ? 30 : 36, dno = uzano ? 56 : 44;
+  let kw = w - 2 * m, kh = kw / AK; const ah = h - vrh - dno;
   if (kh > ah) { kh = ah; kw = ah * AK; }
-  const kx = (w - kw) / 2, ky = m + (ah - kh) / 2;
+  const kx = (w - kw) / 2, ky = vrh + (ah - kh) / 2;
   okvir = { x: kx * (1 - e), y: ky * (1 - e), w: kw + (w - kw) * e, h: kh + (h - kh) * e };
   const r = mak.r * Math.max(1, 1.5 / (w / h));
   pm.set(mak.cilj.x + r * Math.sin(mak.az) * Math.cos(mak.el), mak.cilj.y + r * Math.sin(mak.el), mak.cilj.z + r * Math.cos(mak.az) * Math.cos(mak.el));
@@ -308,7 +311,7 @@ function crtaj() {
   for (const id of VID) P[id].mesh.visible = !samoPod || id === 'pod';
   stub.visible = senka.visible = samoPod;
   stub.scale.set(1, H, 1); stub.position.set(0, H / 2, D - S.stub.udaljenosti[0]); senka.position.set(0, 0.004, D - S.stub.udaljenosti[0]);
-  for (const k in lin) lin[k].visible = st.kote && !samoPod && (k[0] !== 'm' || tP > 0.5);
+  for (const k in lin) lin[k].visible = st.kote && !samoPod && (k === 'pPuna' || tP > 0.5);
   renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); renderer.clear();
   const y = h - okvir.y - okvir.h;
   renderer.setViewport(okvir.x, y, okvir.w, okvir.h); renderer.setScissor(okvir.x, y, okvir.w, okvir.h); renderer.setScissorTest(true);

@@ -209,7 +209,7 @@ export const LAB = {
   "prikaz": {
    "belaSedmica2": 22,
    "belaSedmica5": 150,
-   "adaptacija": 0.5,
+   "adaptacija": 0.7,
    "jacinaPrelaza": 0.4,
    "poljeMreze": 0.375,
    "refleksijeSedmica5": {

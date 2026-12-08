@@ -44,7 +44,7 @@ main { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 392px
 .oz[hidden] { display: none; }
 
 #medij { position: absolute; left: 12px; bottom: 10px; font: 11px var(--mono); color: var(--tih); background: rgba(12, 13, 15, .7); padding: 5px 8px; border-radius: 3px; border: 1px solid var(--linija); max-width: calc(100% - 24px); }
-#napomena-pogleda { position: absolute; right: 12px; top: 10px; font: 11px var(--mono); color: var(--tih); text-align: right; max-width: 60%; }
+#napomena-pogleda { position: absolute; left: 12px; right: 12px; top: 9px; font: 11px var(--mono); color: var(--tih); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 #upravljanje { grid-column: 1; grid-row: 1; width: 148px; padding: 14px 12px; border-right: 1px solid var(--linija); background: var(--ploca); overflow: auto; display: flex; flex-direction: column; gap: 16px; }
 .grupa h2 { margin: 0 0 8px; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tih); }
@@ -60,7 +60,7 @@ main { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 392px
 .par button small { display: block; font: 10.5px var(--mono); opacity: .8; }
 .par button[aria-pressed="true"] { border-color: var(--tekst); color: var(--tekst); background: var(--ploca2); }
 .mreza { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: 3px; font: 10.5px var(--mono); align-items: center; }
-.mreza .z { color: var(--tisi); text-align: right; padding-right: 3px; }
+.mreza .z { color: var(--tisi); text-align: right; padding-right: 3px; white-space: nowrap; font-size: 9.5px; }
 .mreza .zg { color: var(--tisi); text-align: center; }
 .mreza button { aspect-ratio: 1; border: 1px solid var(--linija2); border-radius: 3px; min-width: 20px; }
 .mreza button[aria-pressed="true"] { background: var(--tekst); border-color: var(--tekst); }

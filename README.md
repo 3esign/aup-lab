@@ -4,6 +4,8 @@ Interaktivna 3D soba za predmet **AUP**. Student menja jednu osobinu sobe i odma
 
 **F1 (sedmice 2 i 5):** visina plafona, svetlina plafona i zidova, luminansa zida, temperatura boje (CCT), osvetljenost i prekidač „mit ↔ nalaz“ za Kruithofovu krivu.
 
+**Nova verzija u izradi:** [`v2/`](./v2/) — soba rekonstruisana iz izvora, sa poreklom svakog elementa (izmereno, izvedeno, pretpostavka, nepoznato). Ova prva verzija ima poznata odstupanja od izvora (nameštaj i figura kojih u ogledu nema, vidni ugao, visina oka, neizmerene visine na klizaču); v2 ih ispravlja.
+
 ## Pravila laba
 - **Opsezi iz izvora.** Svaki klizač ide samo kroz opseg ili nivoe koje je izvor izmerio. Izvor stoji ispod klizača.
 - **Doslovni citati.** Panel dokaza nosi kratke doslovne citate (≤260 znakova) sa DOI. Svaki citat je pri generisanju proveren nad punim tekstom izvora. Puni tekstovi nisu deo repoa.

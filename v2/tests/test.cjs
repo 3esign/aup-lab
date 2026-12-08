@@ -43,7 +43,7 @@ const a = (u, m) => { if (!u) throw new Error(m || 'nije tačno'); };
   });
   await t('sedmica 5: 4 luminanse × 5 temperatura boje, kao u izvoru', () => a(S.sedmica5.luminansaZida.nivoi.join() === '12,36,72,120' && S.sedmica5.cct.nivoi.join() === '2500,3075,4000,5715,10000'));
   await t('svaki obrazac: nalaz, medij, dokazi i spisak nepoznatog', () => { for (const o of lab.obrasci) a(o.nalaz && o.medij && o.dokazi.length && o.nepoznato.length, o.id); });
-  await t('interfejs ne zakucava nivoe mimo podataka', () => a(!/2\.7\b|\[2\.3|\[12, ?36/.test(src) && /S\.visina\.nivoi/.test(src) && /S\.sedmica5\.cct\.nivoi/.test(src)));
+  await t('interfejs ne zakucava nivoe mimo podataka', () => a(!/\[2\.3|2\.9, ?3|\[12, ?36|\[2500/.test(src) && /S\.visina\.nivoi/.test(src) && /S\.sedmica5\.cct\.nivoi/.test(src)));
   await t('nema privatnih tragova (putanje tekstova, sesije, lokalni disk)', () => {
     const svi = J + src + fs.readFileSync(path.join(K, 'index.html'), 'utf8') + fs.readFileSync(path.join(K, 'src', 'radiozitet.js'), 'utf8');
     a(!/txtRelPath|data\/sessions|talas\d|svemir\.chat|C:\/|\.txt"/i.test(svi), 'nađen privatni trag');
