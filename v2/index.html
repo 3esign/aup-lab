@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AUP Lab v2 — soba koja pokazuje koliko o njoj znamo</title>
+  <meta name="description" content="Soba rekonstruisana iz opisa ogleda: svaki element nosi poreklo — izmereno, izvedeno, pretpostavka ili nepoznato." />
+  <meta name="theme-color" content="#0c0d0f" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">{ "imports": { "three": "../vendor/three/three.module.js" } }</script>
+</head>
+<body>
+  <div id="app">
+    <header id="traka">
+      <div class="znak">
+        <h1>AUP Lab <span class="v">v2 · osnova</span></h1>
+        <p>Soba pokazuje koliko o njoj stvarno znamo</p>
+      </div>
+      <nav id="sedmice" role="tablist" aria-label="Sedmica">
+        <button role="tab" data-sedmica="2">Sedmica 2 <span>visina</span></button>
+        <button role="tab" data-sedmica="5">Sedmica 5 <span>svetlo</span></button>
+      </nav>
+      <div id="pogledi" role="group" aria-label="Pogled">
+        <button data-pogled="kadar" title="Kadar ogleda: oko na 1,70 m, vidni ugao 66° × 52°">Kadar ogleda</button>
+        <button data-pogled="maketa" title="Presečena maketa: mere, položaj posmatrača i praznine u znanju">Maketa</button>
+        <button id="kote" aria-pressed="true" title="Mere i oznake porekla u prostoru">Oznake</button>
+      </div>
+    </header>
+    <main>
+      <section id="pozornica" aria-label="Prostor">
+        <div id="okno">
+          <canvas id="platno" aria-label="3D soba iz ogleda"></canvas>
+          <div id="oznake"></div>
+          <div id="medij"></div>
+          <div id="napomena-pogleda"></div>
+        </div>
+        <div id="upravljanje"></div>
+        <div id="citac" aria-live="polite"></div>
+      </section>
+      <aside id="fioka" aria-label="Dokazi">
+        <div id="legenda"></div>
+        <section id="izbor" aria-live="polite"></section>
+        <nav id="jezicci" role="tablist"></nav>
+        <section id="lista"></section>
+        <footer>
+          <p>Soba je rekonstruisana iz opisa metode dva ogleda. Citati su kratki i doslovni, uz DOI. Nastavno pomagalo, ne ogled; lab ne beleži ništa o korisniku.</p>
+          <p class="mala">Kod MIT · tekst CC BY 4.0 · citati pod pravom citiranja · <a href="../">prva verzija</a> · <span id="verzija"></span></p>
+        </footer>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="./src/lab.js"></script>
+</body>
+</html>
